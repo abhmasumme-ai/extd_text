@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Betting Activity Monitor Pro",
+  "version": "2.0.0",
+  "description": "Advanced monitor for betting sites: captures requests, responses, and WebSocket data.",
+  "permissions": [
+    "cookies",
+    "storage",
+    "webRequest",
+    "webNavigation",
+    "tabs",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.1xbet.com/*",
+    "*://*.melbet.com/*",
+    "*://*.1xbet.net/*",
+    "*://*.melbet.org/*",
+    "<all_urls>" 
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.1xbet.com/*",
+        "*://*.melbet.com/*",
+        "*://*.1xbet.net/*",
+        "*://*.melbet.org/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

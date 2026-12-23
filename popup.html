@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Betting Monitor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎯 Betting Monitor</h1>
+      <p class="subtitle">Activity Logger & Data Saver</p>
+    </header>
+
+    <div class="status-card">
+      <div class="status-indicator">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+      <p class="server-url">Server: <span id="serverUrl">localhost:3000</span></p>
+    </div>
+
+    <div class="stats-card">
+      <h3>Today's Activity</h3>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number" id="visitCount">0</span>
+          <span class="stat-label">Site Visits</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="betCount">0</span>
+          <span class="stat-label">Bets</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" id="dataSize">0 MB</span>
+          <span class="stat-label">Data Saved</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="syncBtn" class="btn btn-primary">
+        🔄 Sync Offline Data
+      </button>
+      <button id="openFolderBtn" class="btn btn-secondary">
+        📁 Open Data Folder
+      </button>
+    </div>
+
+    <div class="recent-activity">
+      <h3>Recent Activity</h3>
+      <ul id="activityList">
+        <li class="empty">No recent activity</li>
+      </ul>
+    </div>
+
+    <footer>
+      <p>v1.0.0 | Monitoring Active</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
